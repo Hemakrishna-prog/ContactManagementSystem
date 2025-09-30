@@ -1,0 +1,14 @@
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.csproj.AssemblyReference.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.GeneratedMSBuildEditorConfig.editorconfig
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.AssemblyInfoInputs.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.AssemblyInfo.cs
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.csproj.CoreCompileInputs.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\bin\Debug\net8.0\ContactManagementSystem.Repository.deps.json
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\bin\Debug\net8.0\ContactManagementSystem.Repository.runtimeconfig.json
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\bin\Debug\net8.0\ContactManagementSystem.Repository.dll
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\bin\Debug\net8.0\ContactManagementSystem.Repository.pdb
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.dll
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\refint\ContactManagementSystem.Repository.dll
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.pdb
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ContactManagementSystem.Repository.genruntimeconfig.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Repository\obj\Debug\net8.0\ref\ContactManagementSystem.Repository.dll

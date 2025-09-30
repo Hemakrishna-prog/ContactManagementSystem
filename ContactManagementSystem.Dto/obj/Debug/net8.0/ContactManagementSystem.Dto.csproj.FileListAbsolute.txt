@@ -1,0 +1,11 @@
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\bin\Debug\net8.0\ContactManagementSystem.Dto.deps.json
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\bin\Debug\net8.0\ContactManagementSystem.Dto.dll
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\bin\Debug\net8.0\ContactManagementSystem.Dto.pdb
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ContactManagementSystem.Dto.GeneratedMSBuildEditorConfig.editorconfig
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ContactManagementSystem.Dto.AssemblyInfoInputs.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ContactManagementSystem.Dto.AssemblyInfo.cs
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ContactManagementSystem.Dto.csproj.CoreCompileInputs.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ContactManagementSystem.Dto.dll
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\refint\ContactManagementSystem.Dto.dll
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ContactManagementSystem.Dto.pdb
+C:\Project\ContactManagementSystem\ContactManagementSystem.Dto\obj\Debug\net8.0\ref\ContactManagementSystem.Dto.dll
