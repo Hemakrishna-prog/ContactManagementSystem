@@ -1,8 +1,3 @@
-C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.csproj.AssemblyReference.cache
-C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.GeneratedMSBuildEditorConfig.editorconfig
-C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.AssemblyInfoInputs.cache
-C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.AssemblyInfo.cs
-C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.csproj.CoreCompileInputs.cache
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net8.0\ContactManagementSystem.Service.deps.json
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net8.0\ContactManagementSystem.Service.dll
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net8.0\ContactManagementSystem.Service.pdb
@@ -10,6 +5,12 @@ C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net8.0\ContactManagementSystem.Repository.dll
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net8.0\ContactManagementSystem.Dto.pdb
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\bin\Debug\net8.0\ContactManagementSystem.Repository.pdb
+C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.csproj.AssemblyReference.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.GeneratedMSBuildEditorConfig.editorconfig
+C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.AssemblyInfoInputs.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.AssemblyInfo.cs
+C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.csproj.CoreCompileInputs.cache
+C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.sourcelink.json
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactM.F2F73413.Up2Date
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\ContactManagementSystem.Service.dll
 C:\Project\ContactManagementSystem\ContactManagementSystem.Service\obj\Debug\net8.0\refint\ContactManagementSystem.Service.dll
