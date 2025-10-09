@@ -1,8 +1,10 @@
-using ContactManagementSystem.Repositories;
+using ContactManagementSystem.Repository;
 using ContactManagementSystem.Repository;
 using ContactManagementSystem.Repository.Models;
-using ContactManagementSystem.Service;  
-using ContactManagementSystem.Services;
+using ContactManagementSystem.Service;
+using ContactManagementSystem.Service;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -10,10 +12,16 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container
-builder.Services.AddControllers();
+// Add services to the container with FluentValidation
+builder.Services.AddControllers()
+    .AddFluentValidation(fv =>
+    {
+        // Automatically register all validators in this assembly
+        fv.RegisterValidatorsFromAssemblyContaining<ContactDtoValidator>();
+    });
 
 // Add EF Core DbContext with SQL Server
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -23,6 +31,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
+builder.Services.AddHostedService<DbInitializer>();
+
 
 // Configure JWT Authentication
 var key = Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]);
@@ -48,6 +58,9 @@ builder.Services.AddAuthentication(options =>
 // Dependency Injection for Services & Repositories
 builder.Services.AddScoped<IContactRepository, ContactRepository>();
 builder.Services.AddScoped<IContactService, ContactService>();
+builder.Services.AddScoped<IAuditEventService, AuditEventService>();
+
+
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
@@ -63,7 +76,7 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Enter 'Bearer' [space] and then your valid token.\nExample: \"Bearer eyJhbGciOiJIUzXVCJ9...\""
+        Description = "Enter your valid token.\nExample: \"Bearer eyJhbGciOiJIUzXVCJ9...\""
     });
 
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -91,11 +104,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
 app.UseHttpsRedirection();
 
 // Add Authentication & Authorization middleware
-app.UseAuthentication(); 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

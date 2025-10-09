@@ -1,15 +1,15 @@
 ﻿using ContactManagementSystem.Dto;
-using ContactManagementSystem.DTOs;
 using ContactManagementSystem.Repository.Models;
 using ContactManagementSystem.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace ContactManagementSystem.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]   
     public class ContactsController : ControllerBase
     {
         private readonly IContactService _service;
@@ -17,14 +17,6 @@ namespace ContactManagementSystem.Controllers
         public ContactsController(IContactService service)
         {
             _service = service;
-        }
-
-        // GET: api/contacts
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var contacts = await _service.GetAllContactsAsync();
-            return Ok(contacts);
         }
 
         // GET: api/contacts/{email}
@@ -43,7 +35,9 @@ namespace ContactManagementSystem.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            await _service.AddContactAsync(contact);
+            var performedBy = User.Identity?.Name ?? "unknown@example.com";
+            await _service.AddContactAsync(contact, performedBy);
+
             return CreatedAtAction(nameof(GetByEmail), new { email = contact.Email }, contact);
         }
 
@@ -57,7 +51,9 @@ namespace ContactManagementSystem.Controllers
             var existingContact = await _service.GetContactByEmailAsync(email);
             if (existingContact == null) return NotFound();
 
-            await _service.UpdateContactAsync(updatedContact);
+            var performedBy = User.Identity?.Name ?? "unknown@example.com";
+            await _service.UpdateContactAsync(updatedContact, performedBy);
+
             return NoContent();
         }
 
@@ -68,8 +64,20 @@ namespace ContactManagementSystem.Controllers
             var existingContact = await _service.GetContactByEmailAsync(email);
             if (existingContact == null) return NotFound();
 
-            await _service.DeleteContactAsync(email);
+            var performedBy = User.Identity?.Name ?? "unknown@example.com";
+            await _service.DeleteContactAsync(email, performedBy);
+
             return NoContent();
+        }
+
+        // GET: api/contacts/paged
+        [HttpGet("paged")]
+        public async Task<ActionResult<PaginationResult<ContactDto>>> GetPaginated(
+            int pageNumber = 1,
+            int pageSize = 10)
+        {
+            var result = await _service.GetPaginatedContactsAsync(pageNumber, pageSize);
+            return Ok(result);
         }
     }
 }
