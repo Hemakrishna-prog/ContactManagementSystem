@@ -18,7 +18,7 @@ jobs:
       Solution_Name: ContactManagementSystem.sln
       Test_Project_Path: ContactManagementSystem.API/ContactManagementSystem.API.csproj
       Wap_Project_Directory: ContactManagementSystem.API
-      Wap_Project_Path: ContactManagementSystem.API/ContactManagementSystem.API.csproj
+      Wap_Project_Path: ContactManagementSystem.API/ContactManagementSystemAPI.csproj
     steps:
       - name: Checkout
         uses: actions/checkout@v4
