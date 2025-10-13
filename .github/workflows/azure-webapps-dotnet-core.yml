@@ -1,0 +1,45 @@
+name: Deploy ASP.NET Core app to Azure Web App
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  AZURE_WEBAPP_NAME: ContactManagementSystemApp   
+  AZURE_WEBAPP_PACKAGE_PATH: './publish'
+  DOTNET_VERSION: '8.0.0'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1️ Checkout your code
+      - name: 🧾 Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2️ Setup .NET SDK
+      - name: ⚙️ Setup .NET SDK ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      # Step 3️ Restore dependencies
+      - name:  Restore dependencies
+        run: dotnet restore
+
+      # Step 4️ Build project in Release mode
+      - name:  Build project
+        run: dotnet build --configuration Release --no-restore
+
+      # Step 5️ Publish the app to a folder
+      - name:  Publish project
+        run: dotnet publish ./ContactManagementSystem.API/ContactManagementSystem.API.csproj -c Release -o ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+
+      # Step 6️ Deploy to Azure Web App
+      - name:  Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
